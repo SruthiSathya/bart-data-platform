@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package bartstation.v1;
+
+import "google/protobuf/empty.proto";
+
+service BartStationService {
+    rpc UploadStationData(BartStationUploadRequest) returns (BartStationUploadResponse);
+    rpc ListStations(google.protobuf.Empty) returns (StationList);
+}
+
+message BartStationUploadRequest {
+    string station_code = 1;
+    string station_name = 2;
+}
+
+message BartStationUploadResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+message StationList {
+    repeated BartStationUploadResponse stations = 1;
+}

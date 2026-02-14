@@ -1,0 +1,27 @@
+[project]
+name = "bartdatauploader"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Sruthi Sathyamoorthy",email = "sruthi@Sruthis-MacBook-Pro.local"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "grpcio (>=1.78.0,<2.0.0)",
+    "grpcio-tools (>=1.78.0,<2.0.0)",
+    "protobuf (>=6.33.5,<7.0.0)",
+    "typer[all] (>=0.23.0,<0.24.0)",
+    "pandas (>=3.0.0,<4.0.0)",
+    "shared @ file:///Users/sruthi/Repos/bart-data-platform/shared",
+]
+
+[tool.poetry]
+packages = [{include = "bartdatauploader", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[project.scripts]
+bartdatauploader = "bartdatauploader.cli:main"

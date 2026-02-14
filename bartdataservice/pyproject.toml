@@ -1,0 +1,19 @@
+[project]
+name = "bartdataservice"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Sruthi Sathyamoorthy",email = "sruthi@Sruthis-MacBook-Pro.local"}
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "shared @ file:///Users/sruthi/Repos/bart-data-platform/shared"
+]
+
+[tool.poetry]
+packages = [{include = "bartdataservice", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
