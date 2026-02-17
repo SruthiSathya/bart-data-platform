@@ -3,10 +3,13 @@ syntax = "proto3";
 package bartstation.v1;
 
 import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
 
 service BartStationService {
     rpc UploadStationData(BartStationUploadRequest) returns (BartStationUploadResponse);
     rpc ListStations(google.protobuf.Empty) returns (StationList);
+
+    rpc UploadBartStationDailyExitsRequest(DailyExitsBatchRequest) returns (BartStationDailyExitsUploadResponse);
 }
 
 message BartStationUploadRequest {
@@ -21,4 +24,29 @@ message BartStationUploadResponse {
 
 message StationList {
     repeated BartStationUploadResponse stations = 1;
+}
+
+
+message DailyExitsRequest {
+  string fiscal_year = 1;
+  string quarter = 2;
+  string month = 3;
+  string day_type = 4;   // w, sa, su, hol
+  string date = 5;
+
+  map<string, int32> station_exits = 6;
+
+  int32 total = 7;
+
+  google.protobuf.Timestamp data_as_of = 8;
+  google.protobuf.Timestamp data_loaded_at = 9;
+}
+
+message DailyExitsBatchRequest {
+  repeated DailyExitsRequest records = 1;
+}
+
+message BartStationDailyExitsUploadResponse {
+    bool success = 1;
+    string message = 2;
 }

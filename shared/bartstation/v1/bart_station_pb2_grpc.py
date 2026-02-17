@@ -45,6 +45,11 @@ class BartStationServiceStub(object):
                 request_serializer=google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
                 response_deserializer=bart__station__pb2.StationList.FromString,
                 _registered_method=True)
+        self.UploadBartStationDailyExitsRequest = channel.unary_unary(
+                '/bartstation.v1.BartStationService/UploadBartStationDailyExitsRequest',
+                request_serializer=bart__station__pb2.DailyExitsBatchRequest.SerializeToString,
+                response_deserializer=bart__station__pb2.BartStationDailyExitsUploadResponse.FromString,
+                _registered_method=True)
 
 
 class BartStationServiceServicer(object):
@@ -62,6 +67,12 @@ class BartStationServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def UploadBartStationDailyExitsRequest(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_BartStationServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -74,6 +85,11 @@ def add_BartStationServiceServicer_to_server(servicer, server):
                     servicer.ListStations,
                     request_deserializer=google_dot_protobuf_dot_empty__pb2.Empty.FromString,
                     response_serializer=bart__station__pb2.StationList.SerializeToString,
+            ),
+            'UploadBartStationDailyExitsRequest': grpc.unary_unary_rpc_method_handler(
+                    servicer.UploadBartStationDailyExitsRequest,
+                    request_deserializer=bart__station__pb2.DailyExitsBatchRequest.FromString,
+                    response_serializer=bart__station__pb2.BartStationDailyExitsUploadResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -130,6 +146,33 @@ class BartStationService(object):
             '/bartstation.v1.BartStationService/ListStations',
             google_dot_protobuf_dot_empty__pb2.Empty.SerializeToString,
             bart__station__pb2.StationList.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UploadBartStationDailyExitsRequest(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/bartstation.v1.BartStationService/UploadBartStationDailyExitsRequest',
+            bart__station__pb2.DailyExitsBatchRequest.SerializeToString,
+            bart__station__pb2.BartStationDailyExitsUploadResponse.FromString,
             options,
             channel_credentials,
             insecure,

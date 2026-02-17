@@ -1,10 +1,14 @@
-[project]
+[tool.poetry]
 name = "shared"
 version = "0.1.0"
-requires-python = ">=3.10"
+packages = [
+    { include = "bartstation" }
+]
 
-[tool.poetry]
-packages = [{ include = "shared" }]
+[tool.poetry.dependencies]
+python = "^3.11"
+grpcio-tools = "^1.78.0"
+protobuf = "^6.33.5"
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
